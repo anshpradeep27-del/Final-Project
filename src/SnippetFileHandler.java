@@ -17,6 +17,18 @@ public class SnippetFileHandler {
         this.file = new File(fileName);
     }
 
+    // Create snippets.txt on first run so the user knows where data is stored
+    public void createFileIfMissing() {
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+                System.out.println("Created new storage file: " + file.getName());
+            } catch (IOException e) {
+                System.out.println("Could not create storage file: " + e.getMessage());
+            }
+        }
+    }
+
     public ArrayList<Snippet> loadSnippets() {
         ArrayList<Snippet> snippets = new ArrayList<>();
 

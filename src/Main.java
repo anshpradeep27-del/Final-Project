@@ -5,6 +5,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         SnippetFileHandler fileHandler = new SnippetFileHandler("snippets.txt");
+        fileHandler.createFileIfMissing();
         boolean running = true;
 
         while (running) {
