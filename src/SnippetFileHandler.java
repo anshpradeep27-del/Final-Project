@@ -82,6 +82,17 @@ public class SnippetFileHandler {
         }
     }
 
+    // Plain text files cannot delete lines in the middle directly, so delete rewrites the remaining snippets
+    public void saveAllSnippets(ArrayList<Snippet> snippets) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
+            for (int i = 0; i < snippets.size(); i++) {
+                writeOneSnippet(writer, snippets.get(i));
+            }
+        } catch (IOException e) {
+            System.out.println("Could not update snippets file: " + e.getMessage());
+        }
+    }
+
     private void writeOneSnippet(BufferedWriter writer, Snippet snippet) throws IOException {
         writer.write(START_TAG);
         writer.newLine();
