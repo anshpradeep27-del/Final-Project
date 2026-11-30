@@ -36,7 +36,42 @@ public class Main {
     }
 
     public static void addSnippet(Scanner scanner, SnippetFileHandler fileHandler) {
-        System.out.println("Add snippet coming next.");
+        System.out.print("Enter title: ");
+        String title = scanner.nextLine().trim();
+        if (title.isEmpty()) {
+            System.out.println("Title cannot be empty.");
+            return;
+        }
+
+        System.out.print("Enter tags (example: java, loop, array): ");
+        String tags = scanner.nextLine().trim();
+        if (tags.isEmpty()) {
+            tags = "none";
+        }
+
+        // Let users type multiple lines of code and stop by typing END on its own line
+        System.out.println("Enter your code (type END on a new line when done):");
+        String code = "";
+        while (true) {
+            String line = scanner.nextLine();
+            if (line.equals("END")) {
+                break;
+            }
+            if (code.isEmpty()) {
+                code = line;
+            } else {
+                code = code + "\n" + line;
+            }
+        }
+
+        if (code.trim().isEmpty()) {
+            System.out.println("Code cannot be empty.");
+            return;
+        }
+
+        Snippet newSnippet = new Snippet(title, tags, code);
+        fileHandler.saveSnippet(newSnippet);
+        System.out.println("Snippet saved!");
     }
 
     public static void searchSnippets(Scanner scanner, SnippetFileHandler fileHandler) {
@@ -44,6 +79,14 @@ public class Main {
     }
 
     public static void viewAllSnippets(SnippetFileHandler fileHandler) {
-        System.out.println("View all snippets coming next.");
+        ArrayList<Snippet> snippets = fileHandler.loadSnippets();
+        if (snippets.isEmpty()) {
+            System.out.println("No snippets saved yet.");
+            return;
+        }
+
+        for (int i = 0; i < snippets.size(); i++) {
+            snippets.get(i).print(i + 1);
+        }
     }
 }
