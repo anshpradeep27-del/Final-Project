@@ -29,4 +29,4 @@ When working on programming labs, students frequently waste time hunting through
 - [ ] Feature Branch: Add delete-snippet feature with confirmation prompt
 
 ## Demo
-Coming soon.
+[Video Demonstration](https://youtu.be/PCXoOHrHPNg)
