@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
+  <rect width="820" height="260" fill="#ffffff" />
+  <style>
+    .box { fill: #f4f7fb; stroke: #2c4a70; stroke-width: 2; rx: 8; }
+    .model { fill: #fff8e7; stroke: #a66f00; stroke-width: 2; rx: 8; }
+    .title { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #1a2b42; }
+    .sub { font-family: Arial, sans-serif; font-size: 11px; fill: #4a5a70; }
+    .arrow { stroke: #2c4a70; stroke-width: 2; fill: none; }
+    .dashed { stroke: #a66f00; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c4a70" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="20" y="45" width="145" height="75" />
+  <text class="title" x="92" y="76" text-anchor="middle">User (Terminal)</text>
+  <text class="sub" x="92" y="96" text-anchor="middle">Menu &amp; Keyboard</text>
+
+  <rect class="box" x="215" y="45" width="175" height="75" />
+  <text class="title" x="302" y="76" text-anchor="middle">Main.java</text>
+  <text class="sub" x="302" y="96" text-anchor="middle">CLI Menu &amp; Scanner</text>
+
+  <rect class="box" x="440" y="45" width="180" height="75" />
+  <text class="title" x="530" y="76" text-anchor="middle">SnippetFileHandler.java</text>
+  <text class="sub" x="530" y="96" text-anchor="middle">Read / Write File</text>
+
+  <rect class="box" x="670" y="45" width="130" height="75" />
+  <text class="title" x="735" y="76" text-anchor="middle">snippets.txt</text>
+  <text class="sub" x="735" y="96" text-anchor="middle">Local Text Storage</text>
+
+  <line class="arrow" x1="165" y1="82" x2="213" y2="82" marker-start="url(#head)" marker-end="url(#head)" />
+  <line class="arrow" x1="390" y1="82" x2="438" y2="82" marker-start="url(#head)" marker-end="url(#head)" />
+  <line class="arrow" x1="620" y1="82" x2="668" y2="82" marker-start="url(#head)" marker-end="url(#head)" />
+
+  <rect class="model" x="310" y="170" width="215" height="65" />
+  <text class="title" x="417" y="198" text-anchor="middle">Snippet.java</text>
+  <text class="sub" x="417" y="218" text-anchor="middle">Stores title, tags, and code</text>
+
+  <line class="dashed" x1="302" y1="120" x2="365" y2="170" />
+  <line class="dashed" x1="530" y1="120" x2="470" y2="170" />
+</svg>
