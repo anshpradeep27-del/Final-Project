@@ -75,7 +75,27 @@ public class Main {
     }
 
     public static void searchSnippets(Scanner scanner, SnippetFileHandler fileHandler) {
-        System.out.println("Search snippets coming next.");
+        System.out.print("Enter keyword or tag to search: ");
+        String keyword = scanner.nextLine().trim();
+        if (keyword.isEmpty()) {
+            System.out.println("Search keyword cannot be empty.");
+            return;
+        }
+
+        ArrayList<Snippet> snippets = fileHandler.loadSnippets();
+        int matchCount = 0;
+
+        for (int i = 0; i < snippets.size(); i++) {
+            Snippet current = snippets.get(i);
+            if (current.matches(keyword)) {
+                matchCount++;
+                current.print(matchCount);
+            }
+        }
+
+        if (matchCount == 0) {
+            System.out.println("No snippets found matching: " + keyword);
+        }
     }
 
     public static void viewAllSnippets(SnippetFileHandler fileHandler) {
