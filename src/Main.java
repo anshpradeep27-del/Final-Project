@@ -13,7 +13,8 @@ public class Main {
             System.out.println("1. Add a snippet");
             System.out.println("2. Search snippets");
             System.out.println("3. View all snippets");
-            System.out.println("4. Exit");
+            System.out.println("4. Delete a snippet");
+            System.out.println("5. Exit");
             System.out.print("Enter your choice: ");
 
             // Read menu choice as text instead of nextInt() so leftover Enter keys do not skip inputs
@@ -26,10 +27,12 @@ public class Main {
             } else if (choice.equals("3")) {
                 viewAllSnippets(fileHandler);
             } else if (choice.equals("4")) {
+                deleteSnippet(scanner, fileHandler);
+            } else if (choice.equals("5")) {
                 System.out.println("Goodbye!");
                 running = false;
             } else {
-                System.out.println("Invalid choice. Please type 1, 2, 3, or 4.");
+                System.out.println("Invalid choice. Please type 1, 2, 3, 4, or 5.");
             }
         }
 
@@ -109,5 +112,52 @@ public class Main {
         for (int i = 0; i < snippets.size(); i++) {
             snippets.get(i).print(i + 1);
         }
+    }
+
+    public static void deleteSnippet(Scanner scanner, SnippetFileHandler fileHandler) {
+        ArrayList<Snippet> snippets = fileHandler.loadSnippets();
+        if (snippets.isEmpty()) {
+            System.out.println("No snippets available to delete.");
+            return;
+        }
+
+        System.out.println("\nChoose a snippet number to delete:");
+        for (int i = 0; i < snippets.size(); i++) {
+            System.out.println((i + 1) + ". " + snippets.get(i).getTitle());
+        }
+
+        System.out.print("Enter number (or 0 to cancel): ");
+        String input = scanner.nextLine().trim();
+
+        int number;
+        try {
+            number = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid number.");
+            return;
+        }
+
+        if (number == 0) {
+            System.out.println("Delete cancelled.");
+            return;
+        }
+
+        if (number < 1 || number > snippets.size()) {
+            System.out.println("Number out of range.");
+            return;
+        }
+
+        Snippet removed = snippets.get(number - 1);
+        System.out.print("Are you sure you want to delete \"" + removed.getTitle() + "\"? (y/n): ");
+        String confirm = scanner.nextLine().trim().toLowerCase();
+
+        if (!confirm.equals("y")) {
+            System.out.println("Delete cancelled.");
+            return;
+        }
+
+        snippets.remove(number - 1);
+        fileHandler.saveAllSnippets(snippets);
+        System.out.println("Deleted: " + removed.getTitle());
     }
 }
